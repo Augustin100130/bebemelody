@@ -42,11 +42,20 @@
             return Math.floor(Math.random()*(max-min+1))+min;
         }
         function getLottery(){
-            document.getElementById("timer").innerHTML=timer_sec;
+            setInterval(clearInterval,3000,setInterval(()=>{
+                var x=getRandom(0,99);
+                document.getElementById("lottery").innerHTML=((x<10)?"0":"")+x;
+
+            },100));
         }
         //-------------------------------------------------
         function getDice(img){
-            event.target.src=`pic/dice${getRandom(1,6)}.png`
+            setTimeout(clearInterval,3000,
+                setInterval((img)=>{
+                    img.src=`pic/dice${getRandom(1,6)}.png`;
+
+                },50,event.target);
+            );
         }
 
     </script>
