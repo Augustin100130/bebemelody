@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>1221-聖誕老人送禮物</title>
+    <style>
+        body {
+            background-color: lightblue;
+        }
+        #game {
+            width: 800px;
+            height: 500px;
+            background-color: midnightblue;
+            position: relative;
+            border: 5px solid white;
+            margin: 20px ;
+
+        }
+        #santa {
+            width: 110px;
+            height: 90px;
+            position: absolute;
+            top: 10px;
+            left: 0px;
+
+        }
+        #player {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            bottom: 10px;
+            left: 370px;
+        }
+        .gift {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+        }
+
+        #score {
+            color: white;
+
+        }
+        #message {
+            color: red;
+        }
+        
+
+    </style>
+    <script>
+        let santaX=0,santaDirection=1,playerX=370,score=0;
+        let gameRunning=false;
+        let santaTimer,giftTimer,moveTimer;
+
+        function startGame() {
+            if(gameRunning==true){
+                return;
+            }
+            gameRunning=true;
+
+            score=0;
+            santaX=0;
+            santaDirection=1;
+            playerX=370;
+
+            document.getElementById("score").innerHTML="分數:0";
+            document.getElementById("message").innerHTML="";
+
+            document.getElementById("game").innerHTML=
+            
+        }
+
+
+    </script>
+
+</head>
+<body>
+    <h1>聖誕老人送禮物</h1>
+    <div id="score">分數:0</div>
+    <div id="game">
+        <img id="santa" src="images.jpg">
+        <img id="player" src="images (1).jpg">
+    </div>
+    <button onclick="startGame()">開始遊戲</button>
+    <div id="message"></div>
+    <p>操作方式:使用鍵盤A、D移動</p>
+
+</body>
+</html>
