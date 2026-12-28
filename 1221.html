@@ -28,21 +28,32 @@
             width: 60px;
             height: 60px;
             position: absolute;
-            bottom: 10px;
+            top: 430px;
             left: 370px;
         }
         .gift {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             position: absolute;
+            background-size: 100%  100%;
         }
-
-        #score {
-            color: white;
-
+        .gift1 {
+            background-image: url(gift.jpg);
+        }
+        .tree {
+            background-image: url(tree.jpg);
+        }
+        .star {
+            background-image: url(star.jpg);
+        }
+        .bell {
+            background-image: url(bell.jpg);
+        }
+        .bomb {
+            background-image: url(bomb.jpg);
         }
         #message {
-            color: red;
+            margin: 20px;
         }
         
 
@@ -51,23 +62,107 @@
         let santaX=0,santaDirection=1,playerX=370,score=0;
         let gameRunning=false;
         let santaTimer,giftTimer,moveTimer;
+        
+        let i ;
 
         function startGame() {
-            if(gameRunning==true){
-                return;
+            clearInterval(santaTimer);
+            clearInterval(giftTimer);
+            clearInterval(moveTimer);
+            let gifts=document.getElementsByClassName("gift");
+            for (i=gifts.length-1;i>=0;i--){
+                document.getElementById("game").removeChild(gifts[1]);
             }
-            gameRunning=true;
-
-            score=0;
             santaX=0;
             santaDirection=1;
             playerX=370;
+            score=0;
+            gameRunning=true;
+            document.getElementById("santa").style.left="0px";
+            document.getElementById("santa").style.transform="scaleX(1)";
+            document.getElementById("player").style.left="370px";
+            document.getElementById("score").innerHTML=score;
+            document.getElementById("message").innerHTML="遊戲開始!";
 
-            document.getElementById("score").innerHTML="分數:0";
-            document.getElementById("message").innerHTML="";
+            santaTimer=setInterval(moveSanta,20);
+            giftTimer=setInterval(createGift,1000);
+            moveTimer=setInterval(moveGifts,30);
 
-            document.getElementById("game").innerHTML=
+        }
+        function moveSanta() {
             
+            santaX=santaX+santaDirection*3;
+            if (santaX>=690) {
+                santaDirection=-1;
+                document.getElementById("santa").style.transform="scaleX(-1)"
+
+            }
+            if (santaX<=0) {
+                santaDirection=1;
+                document.getElementById("santa").style.transform="scaleX(1)"
+
+            }
+
+            document.getElementById("santa").style.left=santaX+"px";
+        }
+
+        function createGift() {
+            if (gameRunning==false) {
+                return;
+            }
+            let gift=document.createElement("div");
+            
+            let type=Math.floor(Math.random()*5);
+            gift.className="gift";
+            if (type==0) {
+                gift.className="gift gift1";
+                gift.score=10;
+            }
+            else if (type==1){
+                gift.className="gift tree";
+                gift.score=20;
+
+            }
+            else if (type==2) {
+                gift.className="gift star";
+                gift.score=30;
+            }
+            else if (type==3) {
+                gift.className="gift bell";
+                gift.score=40;
+            }
+            else {
+                gift.className="gift bomb";
+                gift.score=-1;
+            }
+            gift.x=santaX+35;
+            gift.y=100;
+            gift.style.left=gift.x+"px";
+            gift.style.top=gift.y"px";
+
+            document.getElementById("game").appendChild(gift);
+        }
+        function moveGifts() {
+            
+
+            
+            for (i=gifts.length-1;i>=0;i--) {
+                let gift=gifts[i];
+                gift.y=gift.y+5;
+                gift.style.top=gift.y+"px";
+                if (gift.y>=410 && gift.x+35>=playerX && gift.x<=playerX+60){
+                    if (gift.score==-1){
+                        endGame();
+                        return;
+                    }
+                    score=score+gift.score;
+                    document.getElementById("score").innerHTML="分數"+score;
+                    document.getElementById("game").removeChild(gift);
+                }
+                else if (gift.y>500) {
+                    document.getElementById("game").removeChild(gift);
+                }
+            }
         }
 
 
